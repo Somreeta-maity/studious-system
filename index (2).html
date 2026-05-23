@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Maze</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#0d0d0d;
+      overflow:hidden;
+      perspective:1200px;
+      font-family:Arial, sans-serif;
+    }
+
+    .scene{
+      width:500px;
+      height:500px;
+      transform-style:preserve-3d;
+      transform:rotateX(60deg) rotateZ(45deg);
+      animation:spin 15s linear infinite;
+    }
+
+    @keyframes spin{
+      from{
+        transform:rotateX(60deg) rotateZ(0deg);
+      }
+      to{
+        transform:rotateX(60deg) rotateZ(360deg);
+      }
+    }
+
+    .maze{
+      position:relative;
+      width:400px;
+      height:400px;
+      transform-style:preserve-3d;
+    }
+
+    .floor{
+      position:absolute;
+      width:400px;
+      height:400px;
+      background:
+        linear-gradient(#222 2px, transparent 2px),
+        linear-gradient(90deg, #222 2px, transparent 2px);
+      background-size:40px 40px;
+      background-color:#111;
+      transform:translateZ(-10px);
+      box-shadow:0 0 50px #00f7ff;
+    }
+
+    .wall{
+      position:absolute;
+      background:linear-gradient(180deg,#00f7ff,#0066ff);
+      box-shadow:0 0 20px #00f7ff;
+      transform-style:preserve-3d;
+    }
+
+    /* Vertical walls */
+    .v{
+      width:20px;
+      height:120px;
+    }
+
+    /* Horizontal walls */
+    .h{
+      width:120px;
+      height:20px;
+    }
+
+    /* Wall depth */
+    .wall::before{
+      content:"";
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:rgba(255,255,255,0.15);
+      transform:translateZ(20px);
+    }
+
+    /* Maze layout */
+
+    .w1{ left:0; top:0; }
+    .w2{ left:100px; top:0; }
+    .w3{ left:200px; top:100px; }
+    .w4{ left:300px; top:200px; }
+
+    .w5{ left:0; top:200px; }
+    .w6{ left:100px; top:300px; }
+
+    .w7{ left:40px; top:80px; }
+    .w8{ left:160px; top:160px; }
+    .w9{ left:240px; top:320px; }
+
+    .ball{
+      position:absolute;
+      width:25px;
+      height:25px;
+      border-radius:50%;
+      background:#ff2d75;
+      top:30px;
+      left:30px;
+      transform:translateZ(25px);
+      box-shadow:0 0 25px #ff2d75;
+      animation:moveBall 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes moveBall{
+      0%{
+        top:30px;
+        left:30px;
+      }
+      25%{
+        top:30px;
+        left:180px;
+      }
+      50%{
+        top:180px;
+        left:180px;
+      }
+      75%{
+        top:180px;
+        left:320px;
+      }
+      100%{
+        top:340px;
+        left:340px;
+      }
+    }
+
+    h1{
+      position:absolute;
+      top:20px;
+      color:#00f7ff;
+      letter-spacing:4px;
+      text-shadow:0 0 15px #00f7ff;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>3D MAZE</h1>
+
+  <div class="scene">
+    <div class="maze">
+
+      <div class="floor"></div>
+
+      <!-- Vertical Walls -->
+      <div class="wall v w1"></div>
+      <div class="wall v w2"></div>
+      <div class="wall v w3"></div>
+      <div class="wall v w4"></div>
+      <div class="wall v w5"></div>
+      <div class="wall v w6"></div>
+
+      <!-- Horizontal Walls -->
+      <div class="wall h w7"></div>
+      <div class="wall h w8"></div>
+      <div class="wall h w9"></div>
+
+      <!-- Moving Ball -->
+      <div class="ball"></div>
+
+    </div>
+  </div>
+
+</body>
+</html>
